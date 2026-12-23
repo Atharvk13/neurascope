@@ -3,8 +3,8 @@ import { StarMap } from "@/components/StarMap";
 import { LESSONS } from "@/lib/lessons";
 
 export const metadata: Metadata = {
-  title: "Learn AI",
-  description: "One AI concept a day, explained in simple language.",
+  title: "Learn AI in simple language, one lesson a day",
+  description: "30 short AI lessons in simple language, from tokenization and embeddings to RAG and AI agents, each with an example, a quiz and a video.",
 };
 
 export default function Learn() {

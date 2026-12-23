@@ -14,7 +14,7 @@ export const generateStaticParams = () => LESSONS.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lesson = LESSONS.find((l) => l.slug === slug);
-  return lesson ? { title: lesson.title, description: lesson.summary } : {};
+  return lesson ? { title: `${lesson.title} explained simply`, description: `${lesson.summary} ${lesson.explain[0]}` } : {};
 }
 
 export default async function LessonPage({ params }: Props) {
