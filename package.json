@@ -2,6 +2,7 @@
   "name": "neurascope",
   "version": "0.1.0",
   "private": true,
+  "author": "Atharv Kanungo (https://github.com/Atharvk13)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -15,3 +15,11 @@ AI and tech news on a radar, plus one AI lesson a day. Built with Next.js. No da
 ## Deploy
 
 Push this folder to GitHub, import the repository at vercel.com/new, and click Deploy.
+
+## Author
+
+**Atharv Kanungo**
+
+- GitHub: [Atharvk13](https://github.com/Atharvk13)
+- LinkedIn: [atharv-kanungo](https://www.linkedin.com/in/atharv-kanungo-6a8b771b6)
+- Instagram: [atharvkanungo_13](https://instagram.com/atharvkanungo_13)
