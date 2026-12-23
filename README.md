@@ -1,0 +1,17 @@
+# NeuraScope
+
+AI and tech news on a radar, plus one AI lesson a day. Built with Next.js. No database or API keys.
+
+    npm install
+    npm run dev          # http://localhost:3000
+    npm run build        # production build
+    npm run check:links  # verify every lesson's video and article link
+
+- **News sources:** edit `FEEDS` in `lib/feeds.ts`. Refreshed at most every 30 minutes, when someone visits.
+- **Lessons:** add to `LESSONS` in `lib/lessons.ts`. One is shown per day, in order, then the course loops.
+- **For a future mobile app:** `/api/news`, `/api/lesson`, `/api/lesson?date=YYYY-MM-DD`, `/api/lesson?slug=rag`.
+- Saved stories and lesson progress are stored in the visitor's browser.
+
+## Deploy
+
+Push this folder to GitHub, import the repository at vercel.com/new, and click Deploy.
