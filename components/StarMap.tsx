@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { dayNumber, lessonForDay } from "@/lib/day";
 import { SECTORS, type Lesson } from "@/lib/lessons";
+import { AccountPrompt, AccountStatus } from "./Account";
 import { streak, useNow, useProgress } from "@/lib/store";
 
 type Summary = Pick<Lesson, "slug" | "title" | "sector" | "summary">;
@@ -14,22 +15,32 @@ export function StarMap({ lessons }: { lessons: Summary[] }) {
   const day = now === null ? null : dayNumber(new Date(now));
   const today = day === null ? null : lessonForDay(day);
   const finished = lessons.filter((l) => l.slug in done).length;
+  const next = lessons.find((l) => !(l.slug in done));
+  // People with progress continue from their own next lesson. New visitors get today's.
+  const main = finished && next ? next : today;
   const days = day === null ? 0 : streak(done, day);
 
   return (
     <>
+      <AccountPrompt />
       <section className="today">
-        {today ? (
+        {today && main ? (
           <div>
-            <p className="dim">Today’s lesson</p>
-            <h1>{today.title}</h1>
-            <p className="lead dim">{today.summary}</p>
-            <Link className="btn" href={`/learn/${today.slug}`}>{today.slug in done ? "Review lesson" : "Start lesson"}</Link>
+            <p className="dim">{main === today || main.slug === today.slug ? "Today’s lesson" : "Continue where you left off"}</p>
+            <h1>{main.title}</h1>
+            <p className="lead dim">{main.summary}</p>
+            <div className="row">
+              <Link className="btn" href={`/learn/${main.slug}`}>{main.slug in done ? "Review lesson" : "Start lesson"}</Link>
+              {main.slug !== today.slug && <Link className="link" href={`/learn/${today.slug}`}>Today’s lesson: {today.title}</Link>}
+            </div>
           </div>
         ) : <div><h1>Learn AI</h1><p className="lead dim">One concept a day, in simple language.</p></div>}
-        <div className="stats">
-          <div><b>{finished}/{lessons.length}</b><span>lessons learned</span></div>
-          <div><b>{days}</b><span>day streak</span></div>
+        <div>
+          <div className="stats">
+            <div><b>{finished}/{lessons.length}</b><span>lessons learned</span></div>
+            <div><b>{days}</b><span>day streak</span></div>
+          </div>
+          <AccountStatus />
         </div>
       </section>
 

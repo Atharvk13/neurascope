@@ -101,6 +101,18 @@ input.field { flex: 1 1 200px; min-width: 0; }
 .stats { display: flex; gap: 2.5rem; }
 .stats b { display: block; font: 600 2.4rem/1 var(--font-display); color: var(--amber); font-variant-numeric: tabular-nums; }
 .stats span { color: var(--dim); font-size: .9rem; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; background: var(--hull); padding: 1.4rem 1.5rem; margin-bottom: 2.5rem;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch))); }
+.ask h2 { font-size: 1.2rem; margin-bottom: .35rem; }
+.ask p { max-width: 58ch; }
+.google { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0 1.1rem; border: 0; background: #fff; color: #1f1f1f; font-weight: 500; }
+.google:hover { background: #e8edf3; }
+.google:disabled { opacity: .6; cursor: default; }
+.google svg { width: 20px; height: 20px; }
+.account { margin-top: 1.1rem; font-size: .9rem; color: var(--dim); max-width: 34ch; overflow-wrap: anywhere; }
+.textbtn { background: none; border: 0; padding: .4rem 0; margin-right: 1.1rem; color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }
+.alert { color: var(--bad); }
+
 .sector { padding: 1.5rem 0; border-top: 1px solid var(--line); }
 .sector h2 { font-size: 1.15rem; }
 .chart { position: relative; height: 175px; list-style: none; padding: 0; }

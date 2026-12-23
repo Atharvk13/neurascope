@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { dayNumber } from "@/lib/day";
 import type { Lesson } from "@/lib/lessons";
+import { useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/store";
 
 export function Quiz({ slug, quiz }: { slug: string; quiz: Lesson["quiz"] }) {
   const [tried, setTried] = useState<number[]>([]);
   const { done, complete } = useProgress();
+  useAccount(); // syncs the result when signed in
   const solved = tried.includes(quiz.answer);
   const learned = slug in done;
 

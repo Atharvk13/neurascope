@@ -31,20 +31,18 @@ function subscribe(fn: () => void) {
   };
 }
 
-function useStored<T>(key: string, fallback: T) {
+function write<T>(key: string, value: T) {
+  const raw = JSON.stringify(value);
+  cache.set(key, { raw, value });
+  try {
+    localStorage.setItem(key, raw);
+  } catch {}
+  listeners.forEach((l) => l());
+}
+
+export function useStored<T>(key: string, fallback: T) {
   const value = useSyncExternalStore(subscribe, () => read(key, fallback), () => fallback);
-  const update = useCallback(
-    (fn: (old: T) => T) => {
-      const next = fn(read(key, fallback));
-      const raw = JSON.stringify(next);
-      cache.set(key, { raw, value: next });
-      try {
-        localStorage.setItem(key, raw);
-      } catch {}
-      listeners.forEach((l) => l());
-    },
-    [key, fallback],
-  );
+  const update = useCallback((fn: (old: T) => T) => write(key, fn(read(key, fallback))), [key, fallback]);
   return [value, update] as const;
 }
 
@@ -57,9 +55,21 @@ export function useSaved() {
 }
 
 /** Lesson slug → day number it was completed on. */
-const NO_PROGRESS: Record<string, number> = {};
+export type Progress = Record<string, number>;
+const NO_PROGRESS: Progress = {};
+const DONE = "neurascope.done";
+const OWNER = "neurascope.owner";
+
+// Used by lib/account.ts to sync outside React.
+export const onStoreChange = subscribe;
+export const getProgress = () => read(DONE, NO_PROGRESS);
+export const setProgress = (p: Progress) => write(DONE, p);
+/** Account that the progress in this browser belongs to, or "" for none. */
+export const getOwner = () => read(OWNER, "");
+export const setOwner = (uid: string) => write(OWNER, uid);
+
 export function useProgress() {
-  const [done, update] = useStored("neurascope.done", NO_PROGRESS);
+  const [done, update] = useStored(DONE, NO_PROGRESS);
   const complete = (slug: string, day: number) => update((old) => (slug in old ? old : { ...old, [slug]: day }));
   return { done, complete };
 }

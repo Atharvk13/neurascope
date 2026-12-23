@@ -1,6 +1,6 @@
 # NeuraScope
 
-AI and tech news on a radar, plus one AI lesson a day. Built with Next.js. No database or API keys.
+AI and tech news on a radar, plus one AI lesson a day. Built with Next.js. No secret keys needed.
 
     npm install
     npm run dev          # http://localhost:3000
@@ -10,7 +10,8 @@ AI and tech news on a radar, plus one AI lesson a day. Built with Next.js. No da
 - **News sources:** edit `FEEDS` in `lib/feeds.ts`. Refreshed at most every 30 minutes, when someone visits.
 - **Lessons:** add to `LESSONS` in `lib/lessons.ts`. One is shown per day, in order, then the course loops.
 - **For a future mobile app:** `/api/news`, `/api/lesson`, `/api/lesson?date=YYYY-MM-DD`, `/api/lesson?slug=rag`.
-- Saved stories and lesson progress are stored in the visitor's browser.
+- **Progress:** kept in the visitor's browser. Signing in with Google (optional) syncs it through Firebase. Set it up in `lib/firebase-config.ts` and publish `firestore.rules`.
+- Saved stories stay in the visitor's browser.
 
 ## Deploy
 

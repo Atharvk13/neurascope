@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, IBM_Plex_Sans } from "next/font/google";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Stars } from "@/components/Stars";
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="wrap foot">
             <div>
               <p className="by">Built by {AUTHOR.name}</p>
-              <p>Headlines and summaries belong to their publishers. Every story links to the original.</p>
+              <p>Headlines and summaries belong to their publishers. Every story links to the original. <Link className="link" href="/privacy">Privacy</Link></p>
             </div>
             <ul aria-label={`Contact ${AUTHOR.name}`}>
               {AUTHOR.links.map(([label, url]) => (

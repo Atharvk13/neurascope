@@ -3,5 +3,5 @@ import { LESSONS } from "@/lib/lessons";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/learn", ...LESSONS.map((l) => `/learn/${l.slug}`)].map((path) => ({ url: SITE_URL + path }));
+  return ["/", "/learn", "/privacy", ...LESSONS.map((l) => `/learn/${l.slug}`)].map((path) => ({ url: SITE_URL + path }));
 }
